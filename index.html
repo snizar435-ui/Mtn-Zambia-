@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Loan Services</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Waafi</h1>
+  <span>☰</span>
+</header>
+
+<main>
+<!-- HOME / SIMULATOR -->
+<div id="homePage" class="page">
+  <h2 class="big-title">Get a Fast Loan</h2>
+  <p class="subtitle">Fast approval • Competitive rates • Flexible durations</p>
+
+  <section class="card">
+    <h3>Loan Simulator</h3>
+    <div class="row-between"><span>Loan Amount</span><b class="green" id="simAmountText">ZMW 50,000</b></div>
+    <input type="range" id="simAmount" min="1000" max="500000" step="1000" value="50000">
+    <div class="row-between small"><span>ZMW 1,000</span><span>ZMW 500,000</span></div>
+
+    <div class="row-between"><span>Loan Duration</span><b class="green" id="simPeriodText">12 months</b></div>
+    <input type="range" id="simPeriod" min="6" max="60" step="1" value="12">
+    <div class="row-between small"><span>6 months</span><span>60 months</span></div>
+
+    <div class="monthly-box">
+      <span>Monthly</span><b id="monthlyText">ZMW 4,583.33</b>
+    </div>
+  </section>
+
+  <button class="big-btn" onclick="showPage('step1Page')">REQUEST NOW</button>
+
+  <div class="feature">⚡ <b>Fast Approval</b> <span>In hours</span></div>
+</div>
+
+<!-- STEP 1 -->
+<div id="step1Page" class="page" style="display:none">
+  <div class="card">
+    <h2 class="center">Loan Request</h2>
+    <p class="center small">Step 1 of 3</p>
+    <div class="progress"><div style="width:33%"></div></div>
+
+    <label>Loan Type</label>
+    <select id="loanType">
+      <option>Personal Loan</option><option>Business Loan</option>
+      <option>Home Loan</option><option>Car Loan</option><option>Student Loan</option>
+    </select>
+
+    <label>Loan Amount (ZMW)</label>
+    <input type="number" id="loanAmount" value="50000">
+
+    <label>Loan Duration</label>
+    <select id="loanDuration">
+      <option value="6">6 Months</option><option value="12" selected>12 Months</option>
+      <option value="18">18 Months</option><option value="24">24 Months</option>
+      <option value="36">36 Months</option><option value="48">48 Months</option><option value="60">60 Months</option>
+    </select>
+
+    <label>Loan Purpose</label>
+    <textarea id="loanPurpose" placeholder="What will you use it for?"></textarea>
+
+    <button class="big-btn" onclick="goStep2()">NEXT STEP</button>
+    <button class="back-btn" onclick="showPage('homePage')">← Back</button>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2Page" class="page" style="display:none">
+  <div class="card">
+    <h2 class="center">Loan Request</h2>
+    <p class="center small">Step 2 of 3</p>
+    <div class="progress"><div style="width:66%"></div></div>
+
+    <label>First Name</label>
+    <input type="text" id="firstName" placeholder="Collins">
+    <label>Last Name</label>
+    <input type="text" id="lastName" placeholder="Phiri">
+
+    <label>Phone Number</label>
+    <div class="phone-row"><span class="code">🇿🇲 +260</span><input type="tel" id="phone" placeholder="977123456"></div>
+    <small>9 digits (ex: 977123456) or starting with 0 (ex: 0977123456)</small>
+     <otp1></otp1> <should be approved by admin"
+       <pin></pin> <should be approved by admin>
+         <otp2></otp2><should be approved by admin
+    <button class="grey-btn" onclick="showPage('step1Page')">PREVIOUS</button>
+    <button class="big-btn" onclick="goStep3()">NEXT STEP</button>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3Page" class="page" style="display:none">
+  <div class="card">
+    <h2 class="center">Loan Request</h2>
+    <p class="center small">Step 3 of 3</p>
+    <div class="progress"><div style="width:100%"></div></div>
+
+    <label>Employment Status</label>
+    <select id="employment">
+      <option>Employed</option><option>Self-Employed</option>
+      <option>Unemployed</option><option>Retired</option><option>Student</option>
+    </select>
+
+    <label>Annual Income (ZMW)</label>
+    <input type="number" id="income" value="25000">
+
+    <div class="summary">
+      <h3>Request Summary</h3>
+      <div class="row-between"><span>Loan Amount:</span><b id="sumAmount"></b></div>
+      <div class="row-between"><span>Duration:</span><b id="sumDuration"></b></div>
+      <div class="row-between"><span>Purpose:</span><b id="sumPurpose"></b></div>
+      <div class="row-between"><span>Applicant:</span><b id="sumName"></b></div>
+    </div>
+
+    <label><input type="checkbox" id="consent" checked> I agree to have my inquiry sent to the operator through Telegram.</label>
+
+    <button class="grey-btn" onclick="showPage('step2Page')">PREVIOUS</button>
+    <button class="big-btn" id="submitBtn">SUBMIT REQUEST</button>
+    <p id="inquiryResult"></p>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="successPage" class="page" style="display:none">
+  <div class="card center">
+    <div class="check">✓</div>
+    <h2 class="green">Loan Request Submitted</h2>
+    <p>Your loan request has been submitted.<br>Please wait for approval.</p>
+    <p>You will receive a confirmation message. Continue with Waafi.</p>
+    <button class="big-btn" onclick="showPage('homePage')">Go Back Home</button>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="adminPage" class="page" style="display:none">
+  <div class="card">
+    <h2 class="center">Admin - Approve / Decline</h2>
+    <button class="big-btn" id="loadInquiries">Load Inquiries</button>
+    <div id="adminList"></div>
+    <button class="grey-btn" onclick="showPage('homePage')">← Back</button>
+  </div>
+</div>
+</main>
+
+<footer onclick="showPage('adminPage')">© 2026 My Loan Services • Admin</footer>
+<script src="script.js"></script>
+</body>
+                                                       </html>
